@@ -12,8 +12,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(PlayerEntityRenderer.class)
 public class PlayerEntityRendererMixin {
 
-    @Inject(method = "hasLabel", at = @At("HEAD"), cancellable = true)
-    private void forceLocalLabel(Entity entity, CallbackInfoReturnable<Boolean> cir) {
+    @Inject(
+        method = "hasLabel(Lnet/minecraft/entity/Entity;D)Z",
+        at = @At("HEAD"),
+        cancellable = true
+    )
+    private void forceLocalLabel(Entity entity, double distance, CallbackInfoReturnable<Boolean> cir) {
         var mod = ModuleManager.INSTANCE.get("WhoAmI");
         if (mod == null || !mod.isEnabled()) return;
 
