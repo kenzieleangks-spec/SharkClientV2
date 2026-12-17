@@ -6,7 +6,6 @@
     "LightmapMixin",
     "WorldRendererMixin",
     "PlayerDeathMixin",
-    "PlayerEntityRendererMixin",
     "MouseMixin"
   ],
   "injectors": {
